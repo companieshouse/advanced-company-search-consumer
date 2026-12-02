@@ -42,8 +42,8 @@
         <skip.integration.tests>false</skip.integration.tests>
 
         <!-- Internal Dependencies -->
-        <ch-boms.version>0.1.27</ch-boms.version>
-        <private-api-sdk-java.version>7.2.29</private-api-sdk-java.version>
+        <ch-boms.version>0.1.42</ch-boms.version>
+        <private-api-sdk-java.version>7.2.56</private-api-sdk-java.version>
 
         <!-- 3rd Party Dependencies -->
         <avro.version>1.12.1</avro.version>
