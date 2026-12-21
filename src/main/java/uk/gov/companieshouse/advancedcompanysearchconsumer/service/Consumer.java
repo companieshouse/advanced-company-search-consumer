@@ -24,7 +24,7 @@ public class Consumer {
     private final Service service;
     private final Logger logger;
 
-    public Consumer(Service service, Logger logger) {
+    public Consumer(final Service service, final Logger logger) {
         this.service = service;
         this.logger = logger;
     }
@@ -46,8 +46,8 @@ public class Consumer {
             autoStartup = "true",
             containerFactory = "listenerContainerFactory"
     )
-    public void consume(Message<@NonNull ResourceChangedData> message) {
-        logger.info("consume(kind=%s) method called.".formatted(
+    public void consume(final Message<@NonNull ResourceChangedData> message) {
+        logger.info("consume(resource_kind=%s) method called.".formatted(
                 message.getPayload().getResourceKind()), DataMapHolder.getLogMap());
 
         Instant startTime = Instant.now();

@@ -42,8 +42,8 @@ public class KafkaConfig {
     /**
      * Kafka Consumer Factory Message.
      */
-    public KafkaConfig(ResourceChangedDataDeserializer deserializer,
-            ResourceChangedDataSerializer serializer,
+    public KafkaConfig(final ResourceChangedDataDeserializer deserializer,
+            final ResourceChangedDataSerializer serializer,
             @Value("${spring.kafka.bootstrap-servers}") String bootstrapServers,
             @Value("${consumer.concurrency}") Integer listenerConcurrency) {
         this.deserializer = deserializer;

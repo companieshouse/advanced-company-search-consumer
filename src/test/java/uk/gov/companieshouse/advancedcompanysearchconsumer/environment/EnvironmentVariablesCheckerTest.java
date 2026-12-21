@@ -5,7 +5,7 @@ import static java.util.Arrays.stream;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static uk.gov.companieshouse.advancedcompanysearchconsumer.environment.EnvironmentVariablesChecker.RequiredEnvironmentVariables.BACKOFF_DELAY;
-import static uk.gov.companieshouse.advancedcompanysearchconsumer.environment.EnvironmentVariablesChecker.RequiredEnvironmentVariables.BOOTSTRAP_SERVER_URL;
+import static uk.gov.companieshouse.advancedcompanysearchconsumer.environment.EnvironmentVariablesChecker.RequiredEnvironmentVariables.KAFKA_BROKER_ADDR;
 import static uk.gov.companieshouse.advancedcompanysearchconsumer.environment.EnvironmentVariablesChecker.RequiredEnvironmentVariables.CONCURRENT_LISTENER_INSTANCES;
 import static uk.gov.companieshouse.advancedcompanysearchconsumer.environment.EnvironmentVariablesChecker.RequiredEnvironmentVariables.GROUP_ID;
 import static uk.gov.companieshouse.advancedcompanysearchconsumer.environment.EnvironmentVariablesChecker.RequiredEnvironmentVariables.MAX_ATTEMPTS;
@@ -47,7 +47,7 @@ class EnvironmentVariablesCheckerTest {
     @DisplayName("returns false if BOOTSTRAP_SERVER_URL is missing")
     @Test
     void checkEnvironmentVariablesAllPresentReturnsFalseIfBootstrapServerUrlMissing() throws Exception {
-        populateAllVariablesExceptOneAndAssertSomethingMissing(BOOTSTRAP_SERVER_URL);
+        populateAllVariablesExceptOneAndAssertSomethingMissing(KAFKA_BROKER_ADDR);
     }
 
     @DisplayName("returns false if CONCURRENT_LISTENER_INSTANCES is missing")
