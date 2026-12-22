@@ -89,14 +89,11 @@ public class KafkaConfig {
         logger.info("listenerContainerFactory() method called.");
 
         // Set the listener concurrency from the properties if it is set, otherwise default to 1
-        int concurrecy = 1;
-        if(properties.getListener().getConcurrency() != null && properties.getListener().getConcurrency() > 0) {
-            concurrecy = properties.getListener().getConcurrency();
-        }
+        var listener = properties.getListener();
 
         var factory = new ConcurrentKafkaListenerContainerFactory<@NonNull String, @NonNull ResourceChangedData>();
         factory.setConsumerFactory(consumerFactory());
-        factory.setConcurrency(concurrecy);
+        factory.setConcurrency(listener.getConcurrency() == null ? 1 : listener.getConcurrency());
         factory.getContainerProperties().setAckMode(ContainerProperties.AckMode.RECORD);
 
         return factory;
