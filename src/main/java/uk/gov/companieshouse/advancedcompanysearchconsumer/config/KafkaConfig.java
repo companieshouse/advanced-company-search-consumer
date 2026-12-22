@@ -10,6 +10,7 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.kafka.autoconfigure.KafkaConfigBuilder;
 import org.springframework.boot.kafka.autoconfigure.KafkaProperties;
+import org.springframework.boot.kafka.autoconfigure.KafkaProperties.Listener;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.annotation.EnableKafka;
@@ -88,8 +89,9 @@ public class KafkaConfig {
     public ConcurrentKafkaListenerContainerFactory<@NonNull String, @NonNull ResourceChangedData> listenerContainerFactory() {
         logger.info("listenerContainerFactory() method called.");
 
-        // Set the listener concurrency from the properties if it is set, otherwise default to 1
-        var listener = properties.getListener();
+        // We need to get the concurrency value from the properties, but we can't do that until after the bean
+        // has been created, so we need to create the factory first and then set the concurrency value.
+        Listener listener = properties.getListener();
 
         var factory = new ConcurrentKafkaListenerContainerFactory<@NonNull String, @NonNull ResourceChangedData>();
         factory.setConsumerFactory(consumerFactory());
