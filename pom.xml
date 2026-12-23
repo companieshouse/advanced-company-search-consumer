@@ -29,11 +29,11 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
 
         <!-- Spring Boot Dependencies -->
-        <spring-boot-dependencies.version>4.1.1</spring-boot-dependencies.version>
+        <spring-boot-dependencies.version>4.2.0</spring-boot-dependencies.version>
 
         <!-- Build Dependencies -->
         <spring-boot-maven-plugin.version>${spring-boot-dependencies.version}</spring-boot-maven-plugin.version>
-        <jib-maven-plugin.version>3.5.2</jib-maven-plugin.version>
+        <jib-maven-plugin.version>3.5.4</jib-maven-plugin.version>
         <jacoco-maven-plugin.version>0.8.15</jacoco-maven-plugin.version>
         <maven-surefire-plugin.version>3.5.5</maven-surefire-plugin.version>
         <maven-failsafe-plugin.version>3.5.5</maven-failsafe-plugin.version>
@@ -56,7 +56,6 @@
         <!-- Transitive Dependencies -->
         <kafka-server.version>4.3.2</kafka-server.version>
 
-
         <jib-maven-plugin.server>416670754337.dkr.ecr.eu-west-2.amazonaws.com</jib-maven-plugin.server>
 
         <!-- Sonar Exclusions -->
@@ -68,14 +67,6 @@
 
     <dependencyManagement>
         <dependencies>
-            <!-- Import CH BOM first so CH-approved versions (CVE overrides) take precedence -->
-            <dependency>
-                <groupId>uk.gov.companieshouse</groupId>
-                <artifactId>ch-core-bom</artifactId>
-                <version>${ch-boms.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
 
             <!-- Import CH BOM first so CH-approved versions (CVE overrides) take precedence -->
             <dependency>
@@ -192,21 +183,14 @@
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-webmvc</artifactId>
-            <exclusions>
-                <!-- Exclude the default embedded Tomcat server -->
-                <exclusion>
-                    <groupId>org.springframework.boot</groupId>
-                    <artifactId>spring-boot-starter-tomcat</artifactId>
-                </exclusion>
-            </exclusions>
+            <artifactId>spring-boot-starter-aspectj</artifactId>
         </dependency>
 
-        <!-- Include the Jetty server as the embedded server -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-jetty</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
@@ -240,16 +224,6 @@
         </dependency>
 
         <!-- 3rd Party Dependencies-->
-        <dependency>
-            <artifactId>aspectjrt</artifactId>
-            <groupId>org.aspectj</groupId>
-        </dependency>
-
-        <dependency>
-            <artifactId>aspectjtools</artifactId>
-            <groupId>org.aspectj</groupId>
-        </dependency>
-
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>

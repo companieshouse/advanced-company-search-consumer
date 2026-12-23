@@ -14,7 +14,7 @@ public class EnvironmentVariablesChecker {
 
     public enum RequiredEnvironmentVariables {
         BACKOFF_DELAY("BACKOFF_DELAY"),
-        BOOTSTRAP_SERVER_URL("BOOTSTRAP_SERVER_URL"),
+        KAFKA_BROKER_ADDR("KAFKA_BROKER_ADDR"),
         CONCURRENT_LISTENER_INSTANCES("CONCURRENT_LISTENER_INSTANCES"),
         GROUP_ID("GROUP_ID"),
         MAX_ATTEMPTS("MAX_ATTEMPTS"),

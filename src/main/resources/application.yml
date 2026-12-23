@@ -1,0 +1,76 @@
+spring:
+
+  # Application configuration
+  application:
+    name: advanced-company-search-consumer
+
+    # Kafka configuration disabled by default, but can be enabled for local development without Kafka
+    kafka-authentication-enabled: ${KAFKA_AUTHENTICATION_ENABLED:false}
+
+  kafka:
+
+    # No defaults on required values: a missing variable stops startup instead of
+    # silently connecting to the wrong place
+    bootstrap-servers: ${KAFKA_BROKER_ADDR}
+    client-id: ${spring.application.name}
+
+    # Authentication is SASL/SCRAM-SHA-512 only, enforced at start-up by KafkaSaslPolicyEnforcer:
+    # any other protocol or mechanism stops the service. NOTE: no TLS, so record data travels
+    # unencrypted; this must only be used on a trusted/private network.
+    security:
+      protocol: SASL_PLAINTEXT
+
+    # Shared client settings: applied to producer, consumer and admin
+    properties:
+      "[sasl.mechanism]": SCRAM-SHA-512
+      "[sasl.jaas.config]": >-
+        org.apache.kafka.common.security.scram.ScramLoginModule required
+        username="${KAFKA_BROKER_USERNAME}" password="${KAFKA_BROKER_PASSWORD}";
+      "[reconnect.backoff.ms]": 100
+      "[reconnect.backoff.max.ms]": 10000
+      "[request.timeout.ms]": 30000
+      "[default.api.timeout.ms]": 60000
+
+    listener:
+      concurrency: ${CONCURRENT_LISTENER_INSTANCES:1}
+
+consumer:
+  topic: ${TOPIC}
+  group_id: ${GROUP_ID}
+  max_attempts: ${MAX_ATTEMPTS}
+  backoff_delay: ${BACKOFF_DELAY}
+  concurrency: ${CONCURRENT_LISTENER_INSTANCES}
+
+logger:
+  namespace: ${spring.application.name}
+
+logging:
+  level:
+    org.apache.kafka.clients: ${KAFKA_LOGGING_LEVEL:INFO}
+    org.apache.kafka: ${KAFKA_LOGGING_LEVEL:INFO}
+    org.springframework.kafka: ${KAFKA_LOGGING_LEVEL:INFO}
+    org.springframework.kafka.listener: ${KAFKA_LOGGING_LEVEL:INFO}
+    org.apache.kafka.clients.NetworkClient: WARN
+    org.apache.kafka.clients.admin: WARN
+    # Must stay at WARN regardless of KAFKA_LOGGING_LEVEL: the sticky assignor logs its live assignment Map as the
+    # first argument, and the CH structured-logging layout treats that Map as its data map and inserts "event" and
+    # "created" String entries into it, corrupting the assignment (ClassCastException, endless rebalance).
+    org.apache.kafka.clients.consumer.internals.AbstractStickyAssignor: WARN
+
+# Actuator health check config
+management:
+  endpoints:
+    web:
+      base-path: /
+      path-mapping:
+        health: healthcheck
+  endpoint:
+    health:
+      show-details: never
+      enabled: true
+
+# Default application root path
+server:
+  port: ${SERVER_PORT}
+  servlet:
+    context-path: /advanced-company-search-consumer
