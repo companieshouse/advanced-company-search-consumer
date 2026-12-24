@@ -31,6 +31,7 @@ locals {
   service_vault_secrets = {
       "vpc_name"             = local.service_secrets["vpc_name"]
       "chs_api_key"          = local.service_secrets["chs_api_key"]
+      "KAFKA4_STREAMING_BROKER_PASSWORD" = local.service_secrets["KAFKA4_STREAMING_BROKER_PASSWORD"]
   }
   
   # create a map of secret name => secret arn to pass into ecs service module
