@@ -29,7 +29,7 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
 
         <!-- Spring Boot Dependencies -->
-        <spring-boot-dependencies.version>4.2.0</spring-boot-dependencies.version>
+        <spring-boot-dependencies.version>4.2.1</spring-boot-dependencies.version>
 
         <!-- Build Dependencies -->
         <spring-boot-maven-plugin.version>${spring-boot-dependencies.version}</spring-boot-maven-plugin.version>
@@ -42,7 +42,7 @@
         <skip.integration.tests>false</skip.integration.tests>
 
         <!-- Internal Dependencies -->
-        <ch-boms.version>0.1.42</ch-boms.version>
+        <ch-boms.version>0.1.46</ch-boms.version>
         <private-api-sdk-java.version>7.2.56</private-api-sdk-java.version>
 
         <!-- 3rd Party Dependencies -->
